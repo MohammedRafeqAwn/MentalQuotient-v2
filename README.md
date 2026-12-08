@@ -1,58 +1,81 @@
-# MentalQuotient v2 — AI Teen Depression Screening & Decision Support System
+# MentalQuotient v2
 
-**MentalQuotient v2** is an end-to-end Machine Learning and Clinical Decision Support platform designed to evaluate teen depression risk (`13–19` years) across **12 behavioral, academic, digital, and psychological indicators**. It combines a tuned **Entropy Decision Tree** classifier (`97.29%` test accuracy) with a **FastAPI** REST backend and a bilingual (**EN / AR**) clinical web interface.
+This is a machine learning web application that estimates teen depression risk (ages 13 to 19) using 12 behavioral, sleep, and psychological features, and displays simple rule-based feedback.
 
----
+Note: This is an educational university project, not a medical or clinical diagnostic tool, and it should not replace professional psychological help.
 
-## Key Highlights & Model Performance
+## Dataset
 
-Trained and evaluated on a balanced dataset of **2,400 adolescent records** (`1,200` Safe / `1,200` Depressed) using stratified train-test splitting and hyperparameter tuning (`GridSearchCV`):
+- Source file: `data/teen_mental_health.csv`, downloaded from Kaggle (the original data collection method is not documented by the publisher).
+- Total records: 2,400 balanced rows (1,200 Safe / class 0, and 1,200 Depressed / class 1).
+- Input features (12 total):
+  - 9 numerical features: `age`, `daily_social_media_hours`, `sleep_hours`, `screen_time_before_sleep`, `academic_performance`, `physical_activity`, `stress_level`, `anxiety_level`, `addiction_level`.
+  - 3 categorical features: `gender`, `platform_usage`, `social_interaction_level` (`low`, `medium`, `high`).
+- Data split: 80% training (1,920 rows) and 20% testing (480 rows) using stratified sampling with `random_state=42`.
 
-| Model | Test Accuracy | Precision | Recall | F1-Score | ROC-AUC | Status |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Decision Tree (Entropy, Max Depth 6)** | **97.29%** | **96.32%** | **98.33%** | **97.31%** | **0.9766** | **Deployed (`best_model.joblib`)** |
-| Logistic Regression (Baseline) | 93.33% | 93.70% | 92.92% | 93.31% | 0.9830 | Benchmark Comparison |
+## Model Results
 
----
+### Test Set Results (480 Samples)
 
-## System Architecture
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Logistic Regression (Baseline) | 94.37% | 93.47% | 95.42% | 94.43% | 0.9823 |
+| Logistic Regression (Tuned, C=0.1) | 94.17% | 92.06% | 96.67% | 94.31% | 0.9830 |
+| Decision Tree (Baseline) | 97.08% | 96.69% | 97.50% | 97.10% | 0.9708 |
+| Decision Tree (Tuned - Deployed) | 97.29% | 96.33% | 98.33% | 97.32% | 0.9766 |
+| Decision Tree (Top 4 Features) | 97.29% | 96.71% | 97.92% | 97.31% | 0.9789 |
 
-The project follows a decoupled **3-Tier Architecture** built with Clean Code and Security-by-Design principles:
+The saved model in `artifacts/best_model.joblib` uses `DecisionTreeClassifier(criterion="entropy", max_depth=6, min_samples_split=10, random_state=42)`.
 
-1. **Machine Learning & Analytics Layer (`src/`):**
-   * `eda.py`: Exploratory Data Analysis generating class distribution, feature boxplots, and Pearson correlation heatmaps.
-   * `train.py`: Scikit-learn preprocessing pipeline (`StandardScaler` + `OneHotEncoder`), model benchmarking, hyperparameter tuning, and artifact serialization.
-   * `predictor.py`: Inference engine synthesizing compound behavioral patterns (circadian rhythm disruption, digital dopamine overload, psychosocial isolation) into conversational clinical feedback.
-2. **REST API Layer (`api/main.py`):**
-   * Built with **FastAPI** and **Pydantic v2** strict input validation (enforcing domain boundaries such as age `13–19`, GPA `2.0–4.0`, and psychological scales `1–10`).
-   * Exposes `/health` and `/predict` endpoints with interactive Swagger documentation at `/docs`.
-3. **Frontend Clinical Interface (`frontend/`):**
-   * Lightweight, dependency-free **HTML5 / CSS3 / Vanilla JavaScript** single-page interface with instant **English (LTR) / Arabic (RTL)** switching, integrated model evaluation charts (`artifacts/`), printable diagnostic reports, and ephemeral session history.
+### Cross-Validation and Train vs Test Accuracy
 
----
+| Model | 5-Fold CV Accuracy (Train Set) | Train Accuracy | Test Accuracy | Gap |
+| :--- | :---: | :---: | :---: | :---: |
+| Decision Tree (Tuned) | 98.18% ± 1.19% | 98.80% | 97.29% | 1.51% |
+| Logistic Regression (Tuned) | 94.48% ± 1.01% | 95.00% | 94.17% | 0.83% |
+
+### Decision Tree Feature Importances
+
+| Feature | Importance |
+| :--- | :---: |
+| `sleep_hours` | 0.3827 |
+| `stress_level` | 0.2804 |
+| `anxiety_level` | 0.2021 |
+| `daily_social_media_hours` | 0.1235 |
+| `academic_performance` | 0.0072 |
+| `physical_activity` | 0.0041 |
+| Remaining 6 features | 0.0000 |
 
 ## Project Structure
 
 ```text
 MentalQuotient-v2/
 ├── api/
-│   └── main.py                 # FastAPI server & Pydantic input/output schemas
+│   └── main.py                     # FastAPI endpoints (/, /health, /predict) and CORS settings
 ├── artifacts/
-│   ├── best_model.joblib       # Serialized winning Decision Tree pipeline
 │   ├── 1_class_distribution.png
 │   ├── 2_key_features_boxplot.png
 │   ├── 3_correlation_heatmap.png
 │   ├── 4_confusion_matrices.png
-│   └── 5_roc_curves.png
+│   ├── 5_roc_curves.png
+│   ├── 6_feature_importance.png
+│   ├── best_model.joblib           # Saved preprocessing + Decision Tree pipeline
+│   ├── best_params.json
+│   ├── cv_scores.csv
+│   ├── descriptive_stats.csv
+│   ├── model_comparison.csv
+│   └── train_vs_test.csv
 ├── data/
-│   └── teen_mental_health.csv  # Balanced 2,400-record dataset
+│   └── teen_mental_health.csv
 ├── frontend/
-│   ├── index.html              # Semantic UI structure (Screening + Model Analytics)
-│   ├── style.css               # Responsive dark/light clinical theme & print rules
-│   └── app.js                  # API client, bilingual i18n dictionary, XSS-safe DOM rendering
+│   ├── index.html                  # Screening form and evaluation charts page
+│   ├── style.css
+│   └── app.js                      # API requests and safe textContent rendering
 ├── src/
-│   ├── eda.py                  # Exploratory data analysis & visualization generator
-│   ├── train.py                # Model training, tuning & evaluation script
-│   └── predictor.py            # Inference & behavioral pattern synthesis engine
-├── requirements.txt            # Pinned Python dependencies
-└── README.md                   # Project documentation
+│   ├── eda.py                      # Exploratory data analysis and charts
+│   ├── train.py                    # Model training, GridSearchCV tuning, and evaluation
+│   ├── extra_eval.py               # 5-fold CV, train/test gap, and feature importance
+│   └── predictor.py                # Prediction wrapper and behavioral feedback rules
+├── .gitignore
+├── README.md
+└── requirements.txt

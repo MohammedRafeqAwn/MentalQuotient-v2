@@ -6,6 +6,15 @@ from pydantic import BaseModel, Field
 
 from src.predictor import MentalHealthPredictor
 
+ALLOWED_ORIGINS = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
 
 class TeenInputSchema(BaseModel):
     age: int = Field(..., ge=13, le=19)
@@ -31,8 +40,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -40,6 +49,7 @@ predictor = MentalHealthPredictor()
 
 
 @app.get("/")
+@app.get("/health")
 def health_check() -> dict:
     return {"status": "online", "service": "MentalQuotient-v2 API"}
 

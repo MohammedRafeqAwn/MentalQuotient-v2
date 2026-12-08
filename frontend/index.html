@@ -3,68 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MentalQuotient v2 | AI Clinical Screening Platform</title>
+  <title>MentalQuotient v2 | AI Behavioral Screening Platform</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <!-- 1. DARK AI ACCESS GATE -->
   <section id="authGate" class="auth-wrapper">
-    <div class="auth-topbar">
-      <button type="button" id="langToggleAuth" class="btn-lang">العربية (AR)</button>
-    </div>
-
     <div class="welcome-ticker">
-      <div class="ticker-track" data-i18n="welcome_banner">
-        أهلاً وسهلاً بكم في منصة طبيب الذكاء الاصطناعي (MentalQuotient AI) — نظام التشخيص الذكي وتحليل الصحة النفسية للمراهقين
+      <div class="ticker-track">
+        Welcome to MentalQuotient AI — Machine Learning Screening &amp; Behavioral Insight Prototype for Adolescents
       </div>
     </div>
 
     <div class="auth-split-card">
-      <!-- Left Visual Panel: AI Doctor Illustration -->
+      <!-- Left Visual Panel -->
       <div class="ai-visual-panel">
         <div class="ai-doctor-art">
           <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="130" cy="130" r="110" stroke="#38bdf8" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="6 6"/>
             <circle cx="130" cy="130" r="85" stroke="#818cf8" stroke-opacity="0.3" stroke-width="1.5"/>
-            <!-- Neural Nodes -->
             <circle cx="48" cy="82" r="5" fill="#38bdf8"/>
             <circle cx="212" cy="82" r="5" fill="#818cf8"/>
             <circle cx="42" cy="165" r="4" fill="#34d399"/>
             <circle cx="218" cy="165" r="4" fill="#38bdf8"/>
             <path d="M53 84L88 104M207 84L172 104M46 163L84 148M214 163L176 148" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
-            <!-- AI Doctor Head & Visor -->
             <rect x="85" y="68" width="90" height="84" rx="28" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
             <rect x="98" y="92" width="64" height="28" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <!-- Glowing Eyes -->
             <circle cx="116" cy="106" r="5" fill="#38bdf8"/>
             <circle cx="144" cy="106" r="5" fill="#38bdf8"/>
-            <!-- Thinking Wave -->
             <path d="M114 134C120 139 140 139 146 134" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Medical Coat & Stethoscope -->
             <path d="M68 220C68 184 94 166 130 166C166 166 192 184 192 220" fill="#1e293b" stroke="#818cf8" stroke-width="2.5"/>
             <path d="M106 168V196C106 208 154 208 154 196V168" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
             <circle cx="130" cy="208" r="7" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
-            <!-- Medical Cross Badge -->
             <rect x="122" y="42" width="16" height="16" rx="4" fill="#38bdf8"/>
             <path d="M130 45V55M125 50H135" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
-        <h2 data-i18n="ai_doctor_title">AI Clinical Decision Support</h2>
-        <p data-i18n="ai_doctor_desc">Analyzing 12 behavioral, sleep, and psychological biomarkers using an Entropy Decision Tree model.</p>
+        <h2>AI Behavioral Screening Support</h2>
+        <p>Analyzing 12 behavioral, sleep, and psychological indicators using an Entropy Decision Tree model.</p>
 
         <div class="metrics-strip">
           <div class="metric-item">
             <strong>97.29%</strong>
-            <span data-i18n="metric_acc">Accuracy</span>
+            <span>Accuracy</span>
           </div>
           <div class="metric-item">
             <strong>0.9766</strong>
-            <span data-i18n="metric_auc">ROC-AUC</span>
+            <span>ROC-AUC</span>
           </div>
           <div class="metric-item">
             <strong>2,400</strong>
-            <span data-i18n="metric_records">Records</span>
+            <span>Records</span>
           </div>
         </div>
       </div>
@@ -73,26 +63,26 @@
       <div class="auth-form-panel">
         <div class="auth-brand">
           <h1>MentalQuotient <span>AI</span></h1>
-          <p data-i18n="login_subtitle">Sign in to start a clinical screening session</p>
+          <p>Sign in to start a behavioral screening session</p>
         </div>
 
         <form id="loginForm" class="auth-form">
           <div class="field">
-            <label for="userName" data-i18n="label_name">Practitioner / Student Name</label>
-            <input type="text" id="userName" placeholder="e.g., Dr. Sarah Jenkins" required />
+            <label for="userName">Counselor / Student Name</label>
+            <input type="text" id="userName" placeholder="e.g., Alex Morgan" required />
           </div>
 
           <div class="field">
-            <label for="userRole" data-i18n="label_role">Session Role</label>
+            <label for="userRole">Session Role</label>
             <select id="userRole">
-              <option value="School Counselor" data-i18n="role_counselor">School Counselor</option>
-              <option value="Clinical Researcher" data-i18n="role_researcher">Clinical Researcher</option>
-              <option value="Student Self-Check" data-i18n="role_student">Student Self-Check</option>
+              <option value="School Counselor">School Counselor</option>
+              <option value="Academic Researcher">Academic Researcher</option>
+              <option value="Student Self-Check">Student Self-Check</option>
             </select>
           </div>
 
-          <button type="submit" class="btn-primary" data-i18n="btn_enter">Enter Platform</button>
-          <button type="button" id="demoLoginBtn" class="btn-secondary" data-i18n="btn_demo">Quick Demo Access (Guest)</button>
+          <button type="submit" class="btn-primary">Enter Platform</button>
+          <button type="button" id="demoLoginBtn" class="btn-secondary">Quick Demo Access (Guest)</button>
         </form>
       </div>
     </div>
@@ -109,56 +99,59 @@
         </div>
 
         <nav class="nav-tabs">
-          <button type="button" class="tab-btn active" data-target="screeningView" data-i18n="tab_screening">Clinical Screening</button>
-          <button type="button" class="tab-btn" data-target="analyticsView" data-i18n="tab_analytics">Model Analytics &amp; Artifacts</button>
+          <button type="button" class="tab-btn active" data-target="screeningView">Behavioral Screening</button>
+          <button type="button" class="tab-btn" data-target="analyticsView">Model Analytics &amp; Artifacts</button>
         </nav>
 
         <div class="user-controls">
-          <button type="button" id="langToggleApp" class="btn-lang-sm">العربية (AR)</button>
           <div class="user-meta">
             <span id="displayUserName">Guest</span>
             <small id="displayUserRole">Counselor</small>
           </div>
-          <button type="button" id="logoutBtn" class="btn-exit-red" data-i18n="btn_exit">Exit</button>
+          <button type="button" id="logoutBtn" class="btn-exit-red">Exit</button>
         </div>
       </div>
     </header>
 
     <main class="container">
 
-      <!-- TAB 1: CLINICAL SCREENING -->
+      <!-- TAB 1: BEHAVIORAL SCREENING -->
       <section id="screeningView" class="view-section">
         <div class="hero-banner">
           <div>
-            <h2 data-i18n="screen_heading">Teen Lifestyle &amp; Mental Health Assessment</h2>
-            <p data-i18n="screen_subheading">Enter the 12 behavioral and psychological indicators below to evaluate depression risk and generate targeted interventions.</p>
+            <h2>Teen Lifestyle &amp; Mental Health Assessment</h2>
+            <p>Enter the 12 behavioral and psychological indicators below to evaluate risk level and generate supportive guidance.</p>
           </div>
           <div class="preset-actions">
-            <button type="button" class="btn-outline-sm" onclick="fillPreset('healthy')" data-i18n="btn_healthy">Load Healthy Sample</button>
-            <button type="button" class="btn-outline-sm danger-outline" onclick="fillPreset('high_risk')" data-i18n="btn_high_risk">Load High-Risk Sample</button>
+            <button type="button" class="btn-outline-sm" onclick="fillPreset('healthy')">Load Healthy Sample</button>
+            <button type="button" class="btn-outline-sm danger-outline" onclick="fillPreset('high_risk')">Load High-Risk Sample</button>
           </div>
+        </div>
+
+        <div class="card" style="border-left: 4px solid #f59e0b; padding: 12px 16px; margin-bottom: 18px;">
+          <strong>Academic Disclaimer:</strong> Educational screening prototype, not a medical diagnosis. Consult a qualified specialist if concerned.
         </div>
 
         <form id="assessmentForm">
           <!-- Card A -->
           <div class="card">
-            <h3 class="card-title" data-i18n="card_a_title">1. Demographics &amp; Academic Profile</h3>
+            <h3 class="card-title">1. Demographics &amp; Academic Profile</h3>
             <div class="grid-3">
               <div class="field">
-                <label for="age" data-i18n="lbl_age">Age (13 – 19)</label>
+                <label for="age">Age (13 – 19)</label>
                 <input type="number" id="age" name="age" min="13" max="19" step="1" value="16" required />
               </div>
 
               <div class="field">
-                <label for="gender" data-i18n="lbl_gender">Gender</label>
+                <label for="gender">Gender</label>
                 <select id="gender" name="gender" required>
-                  <option value="female" data-i18n="opt_female">Female</option>
-                  <option value="male" data-i18n="opt_male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="academic_performance" data-i18n="lbl_gpa">Academic GPA (2.0 – 4.0)</label>
+                <label for="academic_performance">Academic GPA (2.0 – 4.0)</label>
                 <input type="number" id="academic_performance" name="academic_performance" min="2" max="4" step="0.1" value="3.2" required />
               </div>
             </div>
@@ -166,15 +159,15 @@
 
           <!-- Card B -->
           <div class="card">
-            <h3 class="card-title" data-i18n="card_b_title">2. Digital &amp; Social Media Usage</h3>
+            <h3 class="card-title">2. Digital &amp; Social Media Usage</h3>
             <div class="grid-2">
               <div class="field">
-                <label for="daily_social_media_hours" data-i18n="lbl_sm_hours">Daily Social Media Hours (1.0 – 8.0)</label>
+                <label for="daily_social_media_hours">Daily Social Media Hours (1.0 – 8.0)</label>
                 <input type="number" id="daily_social_media_hours" name="daily_social_media_hours" min="1" max="8" step="0.1" value="4.0" required />
               </div>
 
               <div class="field">
-                <label for="platform_usage" data-i18n="lbl_platform">Primary Platform</label>
+                <label for="platform_usage">Primary Platform</label>
                 <select id="platform_usage" name="platform_usage" required>
                   <option value="Instagram">Instagram</option>
                   <option value="TikTok">TikTok</option>
@@ -183,16 +176,16 @@
               </div>
 
               <div class="field">
-                <label for="screen_time_before_sleep" data-i18n="lbl_screen_sleep">Screen Time Before Sleep (0.5 – 3.0 hrs)</label>
+                <label for="screen_time_before_sleep">Screen Time Before Sleep (0.5 – 3.0 hrs)</label>
                 <input type="number" id="screen_time_before_sleep" name="screen_time_before_sleep" min="0.5" max="3" step="0.1" value="1.0" required />
               </div>
 
               <div class="field">
-                <label for="social_interaction_level" data-i18n="lbl_social">Offline Social Interaction</label>
+                <label for="social_interaction_level">Offline Social Interaction</label>
                 <select id="social_interaction_level" name="social_interaction_level" required>
-                  <option value="high" data-i18n="opt_high">High</option>
-                  <option value="medium" selected data-i18n="opt_medium">Medium</option>
-                  <option value="low" data-i18n="opt_low">Low</option>
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
                 </select>
               </div>
             </div>
@@ -200,15 +193,15 @@
 
           <!-- Card C -->
           <div class="card">
-            <h3 class="card-title" data-i18n="card_c_title">3. Sleep, Activity &amp; Psychological Scales</h3>
+            <h3 class="card-title">3. Sleep, Activity &amp; Psychological Scales</h3>
             <div class="grid-2">
               <div class="field">
-                <label for="sleep_hours" data-i18n="lbl_sleep">Sleep Hours / Night (4.0 – 9.0)</label>
+                <label for="sleep_hours">Sleep Hours / Night (4.0 – 9.0)</label>
                 <input type="number" id="sleep_hours" name="sleep_hours" min="4" max="9" step="0.1" value="7.0" required />
               </div>
 
               <div class="field">
-                <label for="physical_activity" data-i18n="lbl_activity">Daily Physical Activity (0.0 – 2.0 hrs)</label>
+                <label for="physical_activity">Daily Physical Activity (0.0 – 2.0 hrs)</label>
                 <input type="number" id="physical_activity" name="physical_activity" min="0" max="2" step="0.1" value="1.2" required />
               </div>
             </div>
@@ -216,7 +209,7 @@
             <div class="grid-3 sliders-row">
               <div class="field">
                 <label for="stress_level">
-                  <span data-i18n="lbl_stress">Stress Level (1–10)</span>
+                  <span>Stress Level (1–10)</span>
                   <span class="range-val" id="stressOut">4</span>
                 </label>
                 <input type="range" id="stress_level" name="stress_level" min="1" max="10" value="4" oninput="stressOut.textContent = this.value" />
@@ -224,7 +217,7 @@
 
               <div class="field">
                 <label for="anxiety_level">
-                  <span data-i18n="lbl_anxiety">Anxiety Level (1–10)</span>
+                  <span>Anxiety Level (1–10)</span>
                   <span class="range-val" id="anxietyOut">4</span>
                 </label>
                 <input type="range" id="anxiety_level" name="anxiety_level" min="1" max="10" value="4" oninput="anxietyOut.textContent = this.value" />
@@ -232,14 +225,14 @@
 
               <div class="field">
                 <label for="addiction_level">
-                  <span data-i18n="lbl_addiction">Addiction Level (1–10)</span>
+                  <span>Addiction Level (1–10)</span>
                   <span class="range-val" id="addictionOut">4</span>
                 </label>
                 <input type="range" id="addiction_level" name="addiction_level" min="1" max="10" value="4" oninput="addictionOut.textContent = this.value" />
               </div>
             </div>
 
-            <button type="submit" id="submitBtn" class="btn-primary submit-main" data-i18n="btn_run">Run AI Assessment</button>
+            <button type="submit" id="submitBtn" class="btn-primary submit-main">Run AI Assessment</button>
           </div>
         </form>
 
@@ -249,18 +242,18 @@
         <div id="resultCard" class="card report-card hidden">
           <div class="report-header">
             <div>
-              <h3 data-i18n="report_title">Diagnostic Screening Report</h3>
+              <h3>Screening Report</h3>
               <small id="reportTimestamp" class="muted-text"></small>
             </div>
             <div class="report-actions">
               <span id="statusBadge" class="badge"></span>
-              <button type="button" onclick="window.print()" class="btn-outline-sm" data-i18n="btn_print">Print Report</button>
+              <button type="button" onclick="window.print()" class="btn-outline-sm">Print Report</button>
             </div>
           </div>
 
           <div class="prob-wrapper">
             <div class="prob-label">
-              <span data-i18n="prob_label">Estimated Depression Risk Probability</span>
+              <span>Estimated Depression Risk Probability</span>
               <strong id="probText">0%</strong>
             </div>
             <div class="progress-track">
@@ -270,32 +263,36 @@
 
           <div class="grid-2 report-columns">
             <div class="report-box">
-              <h4 data-i18n="risk_heading">Identified Risk Factors</h4>
+              <h4>Identified Risk Factors</h4>
               <ul id="riskList" class="info-list"></ul>
             </div>
             <div class="report-box">
-              <h4 data-i18n="rec_heading">Personalized Recommendations</h4>
+              <h4>Personalized Recommendations</h4>
               <ul id="recList" class="info-list"></ul>
             </div>
           </div>
+
+          <p class="muted-text" style="margin-top: 14px; font-size: 0.85rem;">
+            Note: Educational screening prototype, not a medical diagnosis. Consult a specialist if concerned.
+          </p>
         </div>
 
         <!-- SESSION HISTORY TABLE -->
         <div id="historySection" class="card hidden">
           <div class="history-header">
-            <h3 class="card-title" style="margin:0;" data-i18n="history_title">Current Session Screening Log</h3>
-            <button type="button" id="clearHistoryBtn" class="btn-outline-sm" data-i18n="btn_clear">Clear Log</button>
+            <h3 class="card-title" style="margin:0;">Current Session Screening Log</h3>
+            <button type="button" id="clearHistoryBtn" class="btn-outline-sm">Clear Log</button>
           </div>
           <div class="table-responsive">
             <table class="history-table">
               <thead>
                 <tr>
-                  <th data-i18n="th_time">Time</th>
-                  <th data-i18n="th_demo">Age / Gender</th>
-                  <th data-i18n="th_sleep">Sleep</th>
-                  <th data-i18n="th_sm">Social Media</th>
-                  <th data-i18n="th_prob">Risk Probability</th>
-                  <th data-i18n="th_status">Classification</th>
+                  <th>Time</th>
+                  <th>Age / Gender</th>
+                  <th>Sleep</th>
+                  <th>Social Media</th>
+                  <th>Risk Probability</th>
+                  <th>Classification</th>
                 </tr>
               </thead>
               <tbody id="historyBody"></tbody>
@@ -308,8 +305,8 @@
       <section id="analyticsView" class="view-section hidden">
         <div class="hero-banner">
           <div>
-            <h2 data-i18n="analytics_heading">Model Evaluation &amp; Exploratory Data Analysis</h2>
-            <p data-i18n="analytics_subheading">Visual artifacts generated directly from src/eda.py and src/train.py across 2,400 records.</p>
+            <h2>Model Evaluation &amp; Exploratory Data Analysis</h2>
+            <p>Visual artifacts generated directly from src/eda.py and src/train.py across 2,400 records.</p>
           </div>
         </div>
 
