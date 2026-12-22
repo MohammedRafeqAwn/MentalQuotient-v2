@@ -1,4 +1,4 @@
-# MentalQuotient v2
+﻿# MentalQuotient v2
 
 This is a machine learning web application that estimates teen depression risk (ages 13 to 19) using 12 behavioral, sleep, and psychological features, and displays simple rule-based feedback.
 
@@ -31,8 +31,8 @@ The saved model in `artifacts/best_model.joblib` uses `DecisionTreeClassifier(cr
 
 | Model | 5-Fold CV Accuracy (Train Set) | Train Accuracy | Test Accuracy | Gap |
 | :--- | :---: | :---: | :---: | :---: |
-| Decision Tree (Tuned) | 98.18% ± 1.19% | 98.80% | 97.29% | 1.51% |
-| Logistic Regression (Tuned) | 94.48% ± 1.01% | 95.00% | 94.17% | 0.83% |
+| Decision Tree (Tuned) | 98.18% آ± 1.19% | 98.80% | 97.29% | 1.51% |
+| Logistic Regression (Tuned) | 94.48% آ± 1.01% | 95.00% | 94.17% | 0.83% |
 
 ### Decision Tree Feature Importances
 
@@ -44,38 +44,38 @@ The saved model in `artifacts/best_model.joblib` uses `DecisionTreeClassifier(cr
 | `daily_social_media_hours` | 0.1235 |
 | `academic_performance` | 0.0072 |
 | `physical_activity` | 0.0041 |
-| Remaining 6 features | 0.0000 |
+| Remaining 7 encoded features | 0.0000 |
 
 ## Project Structure
 
 ```text
 MentalQuotient-v2/
-├── api/
-│   └── main.py                     # FastAPI endpoints (/, /health, /predict) and CORS settings
-├── artifacts/
-│   ├── 1_class_distribution.png
-│   ├── 2_key_features_boxplot.png
-│   ├── 3_correlation_heatmap.png
-│   ├── 4_confusion_matrices.png
-│   ├── 5_roc_curves.png
-│   ├── 6_feature_importance.png
-│   ├── best_model.joblib           # Saved preprocessing + Decision Tree pipeline
-│   ├── best_params.json
-│   ├── cv_scores.csv
-│   ├── descriptive_stats.csv
-│   ├── model_comparison.csv
-│   └── train_vs_test.csv
-├── data/
-│   └── teen_mental_health.csv
-├── frontend/
-│   ├── index.html                  # Screening form and evaluation charts page
-│   ├── style.css
-│   └── app.js                      # API requests and safe textContent rendering
-├── src/
-│   ├── eda.py                      # Exploratory data analysis and charts
-│   ├── train.py                    # Model training, GridSearchCV tuning, and evaluation
-│   ├── extra_eval.py               # 5-fold CV, train/test gap, and feature importance
-│   └── predictor.py                # Prediction wrapper and behavioral feedback rules
-├── .gitignore
-├── README.md
-└── requirements.txt
+â”œâ”€â”€ api/
+â”‚   â””â”€â”€ main.py                     # FastAPI endpoints (/, /health, /predict) and CORS settings
+â”œâ”€â”€ artifacts/
+â”‚   â”œâ”€â”€ 1_class_distribution.png
+â”‚   â”œâ”€â”€ 2_key_features_boxplot.png
+â”‚   â”œâ”€â”€ 3_correlation_heatmap.png
+â”‚   â”œâ”€â”€ 4_confusion_matrices.png
+â”‚   â”œâ”€â”€ 5_roc_curves.png
+â”‚   â”œâ”€â”€ 6_feature_importance.png
+â”‚   â”œâ”€â”€ best_model.joblib           # Saved preprocessing + Decision Tree pipeline
+â”‚   â”œâ”€â”€ best_params.json
+â”‚   â”œâ”€â”€ cv_scores.csv
+â”‚   â”œâ”€â”€ descriptive_stats.csv
+â”‚   â”œâ”€â”€ model_comparison.csv
+â”‚   â””â”€â”€ train_vs_test.csv
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ teen_mental_health.csv
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ index.html                  # Screening form and evaluation charts page
+â”‚   â”œâ”€â”€ style.css
+â”‚   â””â”€â”€ app.js                      # API requests and safe textContent rendering
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ eda.py                      # Exploratory data analysis and charts
+â”‚   â”œâ”€â”€ train.py                    # Model training, GridSearchCV tuning, and evaluation
+â”‚   â”œâ”€â”€ extra_eval.py               # 5-fold CV, train/test gap, and feature importance
+â”‚   â””â”€â”€ predictor.py                # Prediction wrapper and behavioral feedback rules
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ README.md
+â””â”€â”€ requirements.txt
